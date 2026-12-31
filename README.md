@@ -17,10 +17,10 @@ Spec-driven, multi-agent course authoring pipeline built in Python with **2,000+
 - **Quality-Check Auditor Agents:** Independent rubric-evaluation agents returning structured `PASS`/`FAIL` verdicts with quoted evidence and bounded self-correction retries (never overwriting human edits).
 - **Guardrails & HITL Checkpoints:** Deterministic pre/post validation gates, Draft 2020-12 JSON Schema LMS contracts, single-writer SQLite commitment ledger, append-only trajectories, and 5-role human review checkpoints.
 
-### [n8n-healthcare-triage-hitl](https://github.com/trexadavis-prog/n8n-healthcare-triage-hitl) — Healthcare Triage & Compliance HITL System
-Two-workflow **n8n.io** + **Python FastAPI** clinical accommodation intake triage and compliance escalation system (synthetic data only):
-- **Hybrid RAG & Deterministic PHI Redaction:** Combines retrieval-augmented eligibility guidelines with pre-LLM PHI redaction and post-validation risk-level safety floors.
-- **Auditability & Portability:** SHA-256 hash-chained audit logging, built-in **MCP server**, and full local portability via **Podman Compose + Ollama**.
+### [n8n-ai-triage-desk](https://github.com/trexadavis-prog/n8n-ai-triage-desk) — Generalized AI Triage & HITL Approval Desk
+Domain-agnostic **n8n** + **Python FastAPI** + **Web Review Desk UI** intake triage and human-in-the-loop escalation engine powered by swappable YAML Policy Packs (`it_ops`, `saas_support`, `vendor_security`):
+- **4-Layer Deterministic Safety Stack:** Pre-LLM PII & secret redaction, Hybrid BM25+keyword RAG policy citations, hard post-validation safety floors (overriding lenient LLM verdicts), and tamper-evident SHA-256 hash-chained audit logging.
+- **Interactive Review Desk & Portability:** Zero-build Web UI with 1-click Green/Yellow/Red presets, stdio **MCP server**, pluggable `mock`/`ollama`/`gemini` classifiers, and Docker/Podman Compose portability.
 
 ### [local-gpu-mcp](https://github.com/trexadavis-prog/local-gpu-mcp) — Local GPU Context Slicer & MCP Gatekeeper
 Two-tier local GPU LLM service (**Ollama** + **Qwen2.5-Coder 3B / 7B**) exposed as an **MCP server**, CLI, and **Git pre-commit hook**:
