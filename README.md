@@ -37,6 +37,11 @@ End-to-end **Product-to-Engineering** verification loop linking structured Markd
 - **PRD Linter & Generator:** Runs 6 deterministic PM quality gates (metadata, unique `REQ` IDs, Given/When/Then AC, ambiguity/weasel-word detection, Non-Goals, measurable metrics) and emits `tasks.md`, `issues.json`, and 1:1 `pytest` stubs.
 - **Hybrid Diff-vs-Spec Auditor & MCP Server:** Combines Layer 1 code checks (coverage, `allowed_paths` scope creep, `TODO`/secret scans, test presence) with pluggable `mock`/`ollama`/`gemini`/`openai` rubric grading, exposed via CLI (`spec2ship`), zero-dependency stdio **MCP server** (`spec2ship-mcp`), and standalone HTML Release Readiness Scorecards.
 
+### [lights-on-software-factory](https://github.com/trexadavis-prog/lights-on-software-factory) — Cross-Harness Lights-On Software Factory
+Generalized, harness-agnostic software factory for **Antigravity**, **Claude Code**, **Cursor**, and **Codex** with zero-dependency Python 3 stdlib enforcement (`factory-gate`):
+- **Human-in-the-Loop Control:** Pauses at explicit Gate 1 (Research + Design + Slice Plan), high-risk mid-flight slices, and Gate 2 (5-part Review Brief), spanning `fast`, `standard`, and `deep` tracks with 5 specialist roles.
+- **Deterministic Enforcement (`factory-gate`):** Enforces phase transitions, line caps, 100% `spec -> plan` RTM coverage, live verification channels, diff/file budgets (`<= 400` lines / `<= 12` files), zero new lint suppressions or skipped tests, and SHA-256-bound approvals.
+
 ### [local-gpu-mcp](https://github.com/trexadavis-prog/local-gpu-mcp) — Local GPU Context Slicer & MCP Gatekeeper
 Two-tier local GPU LLM service (**Ollama** + **Qwen2.5-Coder 3B / 7B**) exposed as an **MCP server**, CLI, and **Git pre-commit hook**:
 - **Context Slicer (`jev_slice`):** Strips **85–98% of noise** from verbose test/build logs in ~1s (<2 GB VRAM) before cloud LLM calls.
