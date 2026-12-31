@@ -32,6 +32,11 @@ OpenAI-compatible **FastAPI** drop-in proxy (`/v1/chat/completions`) and sidecar
 - **6-Stage Traffic-Light Pipeline:** Global/per-caller kill switch (`503`) → inbound & outbound PII/secret redaction → scope & prompt-injection gate → Red/Yellow/Green classifier (`403` / warn / forward) → global & per-caller turn/token/cost budgets (`429`) → SHA-256 hash-chained SQLite audit ledger (`/audit/verify`).
 - **Live Inspector UI & Policy Packs:** Zero-build web dashboard with Red/Yellow/Green badges, redaction diffs, budget gauges, kill-switch toggle, and runtime switching across `default`, `strict_enterprise`, and `dev_sandbox` YAML policies.
 
+### [spec-to-ship](https://github.com/trexadavis-prog/spec-to-ship) — Spec-to-Ship AI PM Toolkit *(MCP + Auditor Agent)*
+End-to-end **Product-to-Engineering** verification loop linking structured Markdown PRDs (`REQ-NNN` + Given/When/Then) directly to tasks, test stubs, git diffs, and release scorecards:
+- **PRD Linter & Generator:** Runs 6 deterministic PM quality gates (metadata, unique `REQ` IDs, Given/When/Then AC, ambiguity/weasel-word detection, Non-Goals, measurable metrics) and emits `tasks.md`, `issues.json`, and 1:1 `pytest` stubs.
+- **Hybrid Diff-vs-Spec Auditor & MCP Server:** Combines Layer 1 code checks (coverage, `allowed_paths` scope creep, `TODO`/secret scans, test presence) with pluggable `mock`/`ollama`/`gemini`/`openai` rubric grading, exposed via CLI (`spec2ship`), zero-dependency stdio **MCP server** (`spec2ship-mcp`), and standalone HTML Release Readiness Scorecards.
+
 ### [local-gpu-mcp](https://github.com/trexadavis-prog/local-gpu-mcp) — Local GPU Context Slicer & MCP Gatekeeper
 Two-tier local GPU LLM service (**Ollama** + **Qwen2.5-Coder 3B / 7B**) exposed as an **MCP server**, CLI, and **Git pre-commit hook**:
 - **Context Slicer (`jev_slice`):** Strips **85–98% of noise** from verbose test/build logs in ~1s (<2 GB VRAM) before cloud LLM calls.
