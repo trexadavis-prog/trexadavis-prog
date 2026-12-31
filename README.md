@@ -22,6 +22,11 @@ Domain-agnostic **n8n** + **Python FastAPI** + **Web Review Desk UI** intake tri
 - **4-Layer Deterministic Safety Stack:** Pre-LLM PII & secret redaction, Hybrid BM25+keyword RAG policy citations, hard post-validation safety floors (overriding lenient LLM verdicts), and tamper-evident SHA-256 hash-chained audit logging.
 - **Interactive Review Desk & Portability:** Zero-build Web UI with 1-click Green/Yellow/Red presets, stdio **MCP server**, pluggable `mock`/`ollama`/`gemini` classifiers, and Docker/Podman Compose portability.
 
+### [agent-eval-lab](https://github.com/trexadavis-prog/agent-eval-lab) — Visual Agent Eval & Model Benchmark Lab
+Reproducible evaluation harness and visual scorecard for benchmarking LLMs and tool-using AI agents across accuracy, latency, cost, and safety guardrails:
+- **Hybrid 2-Tier Grader:** Combines deterministic code assertions (JSON Schema, PII/secret regex, ordered tool-call sequences, latency/cost caps) with binary `PASS`/`FAIL` LLM-as-a-Judge rubric scoring.
+- **CI Regression Gate & Dual Visuals:** `eval-lab compare` blocks merges on `PASS -> FAIL` regressions, while generating standalone HTML scorecards (`report.html`) and serving a live FastAPI benchmark dashboard (`eval-lab serve`).
+
 ### [local-gpu-mcp](https://github.com/trexadavis-prog/local-gpu-mcp) — Local GPU Context Slicer & MCP Gatekeeper
 Two-tier local GPU LLM service (**Ollama** + **Qwen2.5-Coder 3B / 7B**) exposed as an **MCP server**, CLI, and **Git pre-commit hook**:
 - **Context Slicer (`jev_slice`):** Strips **85–98% of noise** from verbose test/build logs in ~1s (<2 GB VRAM) before cloud LLM calls.
