@@ -27,6 +27,11 @@ Reproducible evaluation harness and visual scorecard for benchmarking LLMs and t
 - **Hybrid 2-Tier Grader:** Combines deterministic code assertions (JSON Schema, PII/secret regex, ordered tool-call sequences, latency/cost caps) with binary `PASS`/`FAIL` LLM-as-a-Judge rubric scoring.
 - **CI Regression Gate & Dual Visuals:** `eval-lab compare` blocks merges on `PASS -> FAIL` regressions, while generating standalone HTML scorecards (`report.html`) and serving a live FastAPI benchmark dashboard (`eval-lab serve`).
 
+### [ai-guardrail-proxy](https://github.com/trexadavis-prog/ai-guardrail-proxy) — Drop-In Enterprise AI Guardrail Proxy
+OpenAI-compatible **FastAPI** drop-in proxy (`/v1/chat/completions`) and sidecar policy API (`/guard/evaluate`) enforcing deterministic runtime safety across `mock`, `ollama`, `gemini`, and `openai` upstreams:
+- **6-Stage Traffic-Light Pipeline:** Global/per-caller kill switch (`503`) → inbound & outbound PII/secret redaction → scope & prompt-injection gate → Red/Yellow/Green classifier (`403` / warn / forward) → global & per-caller turn/token/cost budgets (`429`) → SHA-256 hash-chained SQLite audit ledger (`/audit/verify`).
+- **Live Inspector UI & Policy Packs:** Zero-build web dashboard with Red/Yellow/Green badges, redaction diffs, budget gauges, kill-switch toggle, and runtime switching across `default`, `strict_enterprise`, and `dev_sandbox` YAML policies.
+
 ### [local-gpu-mcp](https://github.com/trexadavis-prog/local-gpu-mcp) — Local GPU Context Slicer & MCP Gatekeeper
 Two-tier local GPU LLM service (**Ollama** + **Qwen2.5-Coder 3B / 7B**) exposed as an **MCP server**, CLI, and **Git pre-commit hook**:
 - **Context Slicer (`jev_slice`):** Strips **85–98% of noise** from verbose test/build logs in ~1s (<2 GB VRAM) before cloud LLM calls.
